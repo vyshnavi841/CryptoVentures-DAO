@@ -1,22 +1,38 @@
 # CryptoVentures DAO Governance System
 
-A decentralized governance + treasury system for an investment DAO.
-Members deposit ETH to gain governance influence, create proposals, vote, queue approved proposals through a timelock, and execute transfers securely.
+A decentralized governance + treasury system for an investment DAO.  
+Members deposit ETH to gain voting power, create proposals, vote, delegate votes, and execute approved proposals through a secure timelock.
+
+---
 
 ## Features
 - ETH deposits into DAO treasury
-- Anti-whale voting power (sqrt(stake))
-- Proposal types:
-  - High Conviction
-  - Experimental
-  - Operational (supports faster execution for small ops)
-- Proposal lifecycle:
-  Pending → Active → Queued → Executed / Defeated / Canceled
+- Whale-resistant weighted voting power (sqrt-based)
+- Proposal types: High Conviction, Experimental, Operational
+- Proposal lifecycle: Pending → Active → Queued → Executed / Defeated / Canceled
+- Voting: For / Against / Abstain (only once per proposal)
 - Delegation per proposal (revocable)
-- Timelock enforced execution delay + guardian cancel
-- Role based access control (proposer, executor, guardian)
-- Events emitted for all major actions
-- Full test suite included
+- Timelock enforced execution delay + guardian cancel option
+- Role-based access control (proposer, executor, guardian)
+- Events for all major actions
+- Full Hardhat test suite included
+
+---
+
+## Project Structure
+contracts/
+CryptoVenturesDAO.sol
+DAOTimeLock.sol
+
+scripts/
+deploy.js
+demoFlow.js
+
+test/
+CryptoVenturesDAO.test.js
+
+
+---
 
 ## Setup
 ```bash
@@ -24,16 +40,11 @@ npm install
 npx hardhat compile
 Run Tests
 npx hardhat test
-Local Demo Flow
-Terminal 1:
-
+Run Demo (Full Governance Flow)
+Terminal 1
 npx hardhat node
-Terminal 2:
-
+Terminal 2
 npx hardhat run scripts/deploy.js --network localhost
 npx hardhat run scripts/demoFlow.js --network localhost
-Contracts
-contracts/DAOTimeLock.sol
-
-contracts/CryptoVenturesDAO.sol
-
+Demo includes:
+Deposit → Create Proposal → Vote → Queue → Execute via Timelock → Mark Executed
